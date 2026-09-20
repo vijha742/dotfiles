@@ -1,0 +1,19 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "AnuPpuccin",
+  "interfaceFontFamily": "JetBrains Mono,American Typewriter",
+  "textFontFamily": "Hack Nerd Font,Hack Nerd Font Mono",
+  "monospaceFontFamily": "Hack Nerd Font Mono",
+  "baseFontSizeAction": true,
+  "showViewHeader": true,
+  "showRibbon": false,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "translucent",
+    "dashboard",
+    "dashboard-readlength",
+    "eishenhower",
+    "kb-assistant-dashboard"
+  ],
+  "baseFontSize": 16
+}

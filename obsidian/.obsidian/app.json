@@ -1,0 +1,20 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "_inbox",
+  "userIgnoreFilters": [
+    "_system/",
+    "raw/",
+    ".kb-metadata/",
+    ".vault_index/",
+    "__pycache__/",
+    "semanticSearch/"
+  ],
+  "showUnsupportedFiles": true,
+  "showLineNumber": true,
+  "vimMode": true,
+  "showInlineTitle": false,
+  "propertiesInDocument": "visible",
+  "defaultViewMode": "source",
+  "attachmentFolderPath": "./assets"
+}
