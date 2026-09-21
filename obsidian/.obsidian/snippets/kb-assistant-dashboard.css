@@ -1,0 +1,45 @@
+.kb-assistant-dashboard {
+  --kb-card-bg: color-mix(in srgb, var(--background-secondary) 88%, var(--color-blue) 12%);
+  --kb-card-border: color-mix(in srgb, var(--color-blue) 45%, var(--background-modifier-border) 55%);
+  --kb-accent: var(--color-cyan);
+}
+
+.kb-assistant-dashboard h1,
+.kb-assistant-dashboard h2,
+.kb-assistant-dashboard h3 {
+  letter-spacing: 0.02em;
+}
+
+.kb-assistant-dashboard .markdown-preview-section > h2,
+.kb-assistant-dashboard .markdown-preview-section > h3 {
+  margin-top: 1.3rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--kb-card-border);
+  background: linear-gradient(90deg, var(--kb-card-bg), transparent);
+}
+
+.kb-assistant-dashboard .dataview.table-view-table {
+  border: 1px solid var(--kb-card-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kb-assistant-dashboard .dataview.table-view-table thead {
+  background: color-mix(in srgb, var(--kb-accent) 24%, var(--background-secondary) 76%);
+}
+
+.kb-assistant-dashboard .dataview.table-view-table tr:nth-child(even) {
+  background: color-mix(in srgb, var(--background-primary) 80%, var(--kb-card-bg) 20%);
+}
+
+.kb-assistant-dashboard code {
+  border-radius: 6px;
+  padding: 0.12rem 0.35rem;
+}
+
+.kb-assistant-dashboard pre {
+  border: 1px solid var(--kb-card-border);
+  border-radius: 10px;
+  padding: 0.7rem;
+}

@@ -1,0 +1,77 @@
+/* 
+Last updated 2024-11-18
+This solution is provided by TfT Hacker. Learn more at https://tfthacker.com
+*/
+
+.dashboard {
+    font-family: inherit;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-top: 20px !important;
+}
+
+.dashboard .markdown-preview-section {
+    max-width: 100%;
+}
+
+/* Title at top of the document */
+.dashboard .markdown-preview-section .title {
+    top: 60px;
+    position: absolute;
+    font-size: 26pt !important;
+    font-weight: bolder;
+    letter-spacing: 8px;
+}
+
+.dashboard h1 {
+    border-bottom-style: dotted !important;
+    border-width: 1px !important;
+    padding-bottom: 3px !important;
+}
+
+/* Get rid of the parent bullet */
+.dashboard div.markdown-preview-section>div>ul>li>.list-bullet {
+    display: none !important;
+}
+
+/* Remove the indentation guide lines */
+.dashboard.markdown-rendered.show-indentation-guide li>ul::before,
+.dashboard.markdown-rendered.show-indentation-guide li>ol::before {
+    display: none;
+}
+
+div.markdown-preview-section>div>ul.has-list-bullet>li {
+    padding-left: 0px !important;
+}
+
+.dashboard div>ul {
+    list-style: none;
+    display: flex;
+    column-gap: 50px;
+    flex-flow: row wrap;
+}
+
+.dashboard div>ul>li {
+    min-width: 100px;
+    width: 20%;
+}
+
+/* Dataview support */
+.dashboard ul.dataview {
+    row-gap: 0px !important;
+    list-style-type: disc !important;
+    display: block !important
+}
+
+/* Make each Dataview result block take the whole width */
+.dashboard ul.dataview>li {
+    width: 100% !important;
+    flex: 1 0 100% !important;
+}
+
+.dashboard div>ul>li:has(.dataview) .dataview,
+.dashboard div>ul>li:has(.dataview-inline) .dataview-inline {
+    width: 100% !important;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
