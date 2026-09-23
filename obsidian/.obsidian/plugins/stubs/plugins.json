@@ -1,0 +1,76 @@
+{
+  "plugins": [
+    {
+      "id": "obsidian-excalidraw-plugin",
+      "name": "Excalidraw",
+      "description": "An Obsidian plugin to edit and view Excalidraw drawings",
+      "repo": "zsviczian/obsidian-excalidraw-plugin"
+    },
+    {
+      "id": "obsidian-kanban",
+      "name": "Kanban",
+      "description": "Create markdown-backed Kanban boards in Obsidian",
+      "repo": "mgmeyers/obsidian-kanban"
+    },
+    {
+      "id": "obsidian-reading-time",
+      "name": "Reading Time",
+      "description": "Adds an estimated reading time to Obsidian's status bar",
+      "repo": "avr/obsidian-reading-time"
+    },
+    {
+      "id": "dataview",
+      "name": "Dataview",
+      "description": "A high-performance data index and query language over Markdown files",
+      "repo": "blacksmithgu/obsidian-dataview"
+    },
+    {
+      "id": "obsidian-banners",
+      "name": "Banners",
+      "description": "Add banner images to your notes!",
+      "repo": "noatpad/obsidian-banners"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "Simple calendar widget for Obsidian",
+      "repo": "liamcain/obsidian-calendar-plugin"
+    },
+    {
+      "id": "homepage",
+      "name": "Homepage",
+      "description": "Open a specified note, canvas, or workspace on startup",
+      "repo": "mirnovov/obsidian-homepage"
+    },
+    {
+      "id": "buttons",
+      "name": "Buttons",
+      "description": "Create buttons in Obsidian notes to run commands, open links, and insert templates",
+      "repo": "shabegom/buttons"
+    },
+    {
+      "id": "periodic-notes",
+      "name": "Periodic Notes",
+      "description": "Create/manage your daily, weekly, and monthly notes in Obsidian",
+      "repo": "liamcain/obsidian-periodic-notes"
+    },
+    {
+      "id": "templater-obsidian",
+      "name": "Templater",
+      "description": "Create and use templates with dynamic content",
+      "repo": "SilentVoid13/Templater"
+    },
+    {
+      "id": "obsidian-wakatime",
+      "name": "WakaTime",
+      "description": "Automatic time tracking and metrics for Obsidian",
+      "repo": "wakatime/obsidian-wakatime"
+    },
+    {
+      "id": "youtube-links",
+      "name": "YouTube Links",
+      "description": "Embeds YouTube video thumbnails and links in Obsidian notes",
+      "repo": "aamodkore/youtube-links"
+    }
+  ]
+}
