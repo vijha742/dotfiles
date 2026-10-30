@@ -1,11 +1,12 @@
+local languages = require 'languages'
+
 return {
   {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
     main = 'nvim-treesitter.configs',
     opts = {
-      -- //TODO: For what other languages do I need the tree-sitter...
-      ensure_installed = { 'bash', 'c', 'diff', 'html', 'java', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
+      ensure_installed = languages.parsers(),
       auto_install = true,
       highlight = {
         enable = true,

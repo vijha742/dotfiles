@@ -1,6 +1,8 @@
-require('lazy').setup({
-  'tpope/vim-sleuth', -- Detect tabstop and shiftwidth automatically
-  'tribela/vim-transparent', -- Used for transparency
+local languages = require 'languages'
+
+local specs = {
+  'tpope/vim-sleuth',
+  -- 'tribela/vim-transparent',
   require 'kickstart/plugins/gitsigns',
   require 'kickstart/plugins/which-key',
   require 'kickstart/plugins/telescope',
@@ -17,10 +19,11 @@ require('lazy').setup({
   -- require 'kickstart.plugins.debug',
   -- require 'kickstart.plugins.indent_line',
   -- require 'kickstart.plugins.lint',
-  { import = 'custom.plugins' },
-  -- In normal mode type `<space>sh` then write `lazy.nvim-plugin`
-  -- you can continue same window with `<space>sr` which resumes last telescope search
-}, {
+}
+vim.list_extend(specs, languages.plugins())
+specs[#specs + 1] = { import = 'custom.plugins' }
+
+require('lazy').setup(specs, {
   ui = {
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘',
@@ -39,5 +42,9 @@ require('lazy').setup({
     },
   },
 })
+
+-- Registered after lazy.setup so lazy's FileType handler (which loads
+-- nvim-jdtls / cmake-tools) runs before the add-on handlers.
+languages.setup_handlers()
 
 -- vim: ts=2 sts=2 sw=2 et

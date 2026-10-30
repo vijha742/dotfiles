@@ -40,6 +40,7 @@ return {
       },
 
       spec = {
+        { '<leader>b', group = '[B]uild' },
         { '<leader>c', group = '[C]ode', mode = { 'n', 'x' } },
         { '<leader>d', group = '[D]ocument' },
         { '<leader>r', group = '[R]ename' },

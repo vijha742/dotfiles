@@ -19,6 +19,5 @@ require 'lazy-bootstrap'
 
 -- [[ Configure and install plugins ]]
 require 'lazy-plugins'
-
 -- ? do I need modeline or not, and what is it used for.
 -- vim: ts=2 sts=2 sw=2 et

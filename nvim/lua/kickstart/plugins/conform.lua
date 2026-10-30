@@ -1,3 +1,5 @@
+local languages = require 'languages'
+
 return {
   {
     'stevearc/conform.nvim',
@@ -15,30 +17,12 @@ return {
     },
     opts = {
       notify_on_error = false,
-      format_on_save = function(bufnr)
-        local disable_filetypes = { c = true, cpp = true }
-        local lsp_format_opt
-        if disable_filetypes[vim.bo[bufnr].filetype] then
-          lsp_format_opt = 'never'
-        else
-          lsp_format_opt = 'fallback'
-        end
-        return {
-          timeout_ms = 5000,
-          lsp_format = lsp_format_opt,
-        }
-      end,
-      formatters_by_ft = {
-        lua = { 'stylua' },
-        java = { 'google_java_format' },
+      format_on_save = {
+        timeout_ms = 5000,
+        lsp_format = 'fallback',
       },
-      formatters = {
-        google_java_format = {
-          command = 'google-java-format',
-          args = { '--aosp', '-' },
-          stdin = true,
-        },
-      },
+      formatters_by_ft = languages.formatters_by_ft(),
+      formatters = languages.formatter_defs(),
     },
   },
 }

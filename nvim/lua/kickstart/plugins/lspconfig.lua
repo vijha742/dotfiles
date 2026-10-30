@@ -1,13 +1,6 @@
+local languages = require 'languages'
+
 return {
-  {
-    'folke/lazydev.nvim',
-    ft = 'lua',
-    opts = {
-      library = {
-        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-      },
-    },
-  },
   {
     'neovim/nvim-lspconfig',
     dependencies = {
@@ -15,11 +8,9 @@ return {
       {
         'williamboman/mason-lspconfig.nvim',
         opts = {
-          automatic_enable = {
-            exclude = {
-              'jdtls',
-            },
-          },
+          -- Install and enable only what the enabled language add-ons declare.
+          ensure_installed = {},
+          automatic_enable = languages.server_names(),
         },
       },
       'WhoIsSethDaniel/mason-tool-installer.nvim',
@@ -73,46 +64,30 @@ return {
           end
         end,
       })
+
       if vim.g.have_nerd_font then
-        local signs = { ERROR = '', WARN = '', INFO = '', HINT = '' }
+        local signs = { ERROR = '', WARN = '', INFO = '', HINT = '' }
         local diagnostic_signs = {}
         for type, icon in pairs(signs) do
           diagnostic_signs[vim.diagnostic.severity[type]] = icon
         end
         vim.diagnostic.config { signs = { text = diagnostic_signs } }
       end
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
-       local servers = {
-         jdtls = {
-           cmd = { 'jdtls' },
-           root_dir = require('lspconfig.util').root_pattern('pom.xml', 'gradle.build', '.git'),
-           capabilities = require('cmp_nvim_lsp').default_capabilities(),
-         },
-         pyright = {},
-         lua_ls = {
-           settings = {
-             Lua = {
-               completion = {
-                 callSnippet = 'Replace',
-               },
-             },
-           },
-         },
-       }
 
-       local ensure_installed = vim.tbl_keys(servers or {})
-       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+      local capabilities = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), require('cmp_nvim_lsp').default_capabilities())
 
-       require('mason-lspconfig').setup {
-         handlers = {
-           function(server_name)
-             local server = servers[server_name] or {}
-             server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-             require('lspconfig')[server_name].setup(server)
-           end,
-         },
-       }
+      -- ── mason-lspconfig v2: use vim.lsp.config() instead of handlers ──────
+      -- The `handlers` table was removed in mason-lspconfig v2. Servers must
+      -- be configured with vim.lsp.config() (Neovim 0.11+ native API).
+      -- jdtls is NOT declared by any add-on's `servers` — it's handled
+      -- exclusively by nvim-jdtls in the java add-on.
+      for server, opts in pairs(languages.servers()) do
+        vim.lsp.config(server, vim.tbl_deep_extend('force', { capabilities = capabilities }, opts))
+      end
+
+      require('mason-tool-installer').setup {
+        ensure_installed = languages.tools(),
+      }
     end,
   },
 }

@@ -1,3 +1,11 @@
+local languages = require 'languages'
+local fts = languages.neotest_filetypes()
+
+-- Only load neotest when an enabled language add-on provides a test adapter.
+if #fts == 0 then
+  return {}
+end
+
 return {
   {
     'nvim-neotest/neotest',
@@ -5,17 +13,11 @@ return {
       'nvim-neotest/nvim-nio',
       'nvim-lua/plenary.nvim',
       'antoinemadec/FixCursorHold.nvim',
-      'rcasia/neotest-java',
     },
-    ft = 'java',
+    ft = fts,
     config = function()
       require('neotest').setup {
-        adapters = {
-          require 'neotest-java' {
-            junit_jar = nil, -- Uses JDTLS for test detection
-            ignore_patterns = { '*/target/*' },
-          },
-        },
+        adapters = languages.neotest_adapters(),
       }
 
       local map = function(keys, func, desc)
