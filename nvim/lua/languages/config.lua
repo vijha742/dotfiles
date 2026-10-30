@@ -9,5 +9,7 @@ return {
     'typescript',
     'java',
     'markdown',
+    'cpp',
+    'qt',
   },
 }
