@@ -1,3 +1,7 @@
+if not vim.g.have_nerd_font then
+  return {}
+end
+
 return {
   'akinsho/bufferline.nvim',
   event = 'VeryLazy',

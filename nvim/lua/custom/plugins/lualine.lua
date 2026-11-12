@@ -1,3 +1,7 @@
+if not vim.g.have_nerd_font then
+  return {}
+end
+
 return {
   {
     'nvim-lualine/lualine.nvim',
@@ -48,7 +52,7 @@ return {
             },
           },
           lualine_c = { 'filename' },
-          lualine_x = { 'copilot', 'fileformat', 'filetype' },
+          lualine_x = { 'fileformat', 'filetype' },
           lualine_y = { 'progress' },
           lualine_z = { 'location' },
         },

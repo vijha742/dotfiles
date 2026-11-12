@@ -24,6 +24,12 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 vim.keymap.set('i', 'jj', '<Esc>')
+-- bufferline is only loaded with a Nerd Font; keep buffer switches usable without it
+if not vim.g.have_nerd_font then
+  vim.keymap.set('n', '<S-l>', '<cmd>bnext<CR>', { desc = 'Next buffer' })
+  vim.keymap.set('n', '<S-h>', '<cmd>bprevious<CR>', { desc = 'Prev buffer' })
+  vim.keymap.set('n', '<leader>bd', '<cmd>bdelete<CR>', { desc = 'Delete buffer' })
+end
 vim.api.nvim_set_keymap('n', '<leader>y', '"+y', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('v', '<leader>y', '"+y', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<leader>Y', '"+yg_', { noremap = true, silent = true })
