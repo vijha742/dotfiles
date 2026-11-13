@@ -30,8 +30,4 @@ vim.api.nvim_set_keymap('v', '<leader>y', '"+y', { noremap = true, silent = true
 vim.api.nvim_set_keymap('n', '<leader>Y', '"+yg_', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<leader>p', '"+p', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('v', '<leader>p', '"+p', { noremap = true, silent = true })
-local theme = require 'custom.theme_switcher'
-vim.keymap.set('n', '<leader>tn', theme.next, { desc = 'Next Theme' })
-vim.keymap.set('n', '<leader>tp', theme.prev, { desc = 'Previous Theme' })
-vim.keymap.set('n', '<leader>tc', theme.pick, { desc = 'Pick Theme (Telescope)' })
 -- vim: ts=2 sts=2 sw=2 et
