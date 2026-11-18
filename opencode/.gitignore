@@ -1,0 +1,13 @@
+# created at runtime / machine-specific
+node_modules/
+package.json
+package-lock.json
+bun.lock
+service.json
+.ponytail-active
+*.bak
+
+# skill clones' VCS metadata, Claude plugin duplicates, platform binaries
+**/.git/
+skills/frontend-slides/plugins/
+skills/impeccable/scripts/bin/

@@ -12,6 +12,7 @@ It contains dotfiles for following :
 - polybar (Bar)
 - rofi (Menu)
 - starship (Shell Prompt)
+- OpenCode (AI coding agent) — see `opencode/README.md`
 
 ## Firefox extensions
 
