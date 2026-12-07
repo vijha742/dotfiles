@@ -1,9 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": [
-    "@dietrichgebert/ponytail",
-    "opencode-wakatime"
-  ],
+  "plugin": ["@dietrichgebert/ponytail", "opencode-wakatime"],
   "mcp": {
     "aws-mcp": {
       "type": "local",
@@ -13,6 +10,16 @@
         "https://aws-mcp.us-east-1.api.aws/mcp",
         "--metadata",
         "INSTALL_SOURCE=aws-cli"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--browser=firefox"
       ]
     }
   }
