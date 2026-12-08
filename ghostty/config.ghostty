@@ -37,7 +37,6 @@ shell-integration-features = no-cursor
 background-opacity = 0.75
 background-blur = macos-glass-regular
 
-fullscreen = true
 window-decoration = none
 
 gtk-tabs-location = bottom
